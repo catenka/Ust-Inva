@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Генеалогическое дерево — демо</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 0; padding: 0; }
+h1 { text-align: center; padding: 20px; }
+.tree { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+.node { text-align: center; margin: 10px; padding: 10px; border-radius: 8px;
+        background: #fff; box-shadow: 0 0 5px rgba(0,0,0,0.2); cursor: pointer; width: 150px; }
+.node img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+         background: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+.modal-content { background: #fff; padding: 20px; border-radius: 8px; max-width: 400px; text-align: center; position: relative; }
+.close { position: absolute; top: 10px; right: 20px; cursor: pointer; font-size: 20px; }
+</style>
+</head>
+<body>
+<h1>Генеалогическое дерево (демо)</h1>
+<div class="tree">
+  <div class="node" onclick="showInfo('gavril')">
+    <img src="photo_gavril.jpg" alt="Гаврило Бородин"><br>
+    Гаврило Бородин<br><small>р. ≈1671</small>
+  </div>
+  <div class="node" onclick="showInfo('sava')">
+    <img src="photo_sava.jpg" alt="Сава Степанов"><br>
+    Сава Степанов сын Бородин<br><small>р. ≈1656</small>
+  </div>
+  <div class="node" onclick="showInfo('stepan')">
+    <img src="photo_stepan.jpg" alt="Степан Харитонов"><br>
+    Степан Харитонов сын Бородин<br><small>ум. 1708</small>
+  </div>
+  <div class="node" onclick="showInfo('ivan')">
+    <img src="photo_ivan.jpg" alt="Иван Бородин"><br>
+    Иван Бородин<br><small>р. ≈1686</small>
+  </div>
+  <div class="node" onclick="showInfo('luka')">
+    <img src="photo_luka.jpg" alt="Лука Бородин"><br>
+    Лука Бородин<br><small>р. ≈1688</small>
+  </div>
+  <div class="node" onclick="showInfo('fedor')">
+    <img src="photo_fedor.jpg" alt="Фёдор Бородин"><br>
+    Фёдор Бородин<br><small>р. ≈1700</small>
+  </div>
+</div>
+
+<div id="modal" class="modal" onclick="this.style.display='none'">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close" onclick="document.getElementById('modal').style.display='none'">&times;</span>
+    <h2 id="modal-name"></h2>
+    <p id="modal-info"></p>
+  </div>
+</div>
+
+<script>
+const people = {
+  gavril: { name: "Гаврило Бородин", info: "Родился ≈1671. Старший представитель рода в данном фрагменте." },
+  sava: { name: "Сава Степанов сын Бородин", info: "Родился ≈1656. Отец Степана Харитонова сына Бородина." },
+  stepan: { name: "Степан Харитонов сын Бородин", info: "Умер 1708, Усть-Иньва. Имел трёх сыновей: Ивана, Луку, Фёдора." },
+  ivan: { name: "Иван Бородин", info: "Родился ≈1686. Сын Степана Харитонова." },
+  luka: { name: "Лука Бородин", info: "Родился ≈1688. Сын Степана Харитонова." },
+  fedor: { name: "Фёдор Бородин", info: "Родился ≈1700. Сын Степана Харитонова." }
+};
+
+function showInfo(id) {
+  document.getElementById('modal-name').innerText = people[id].name;
+  document.getElementById('modal-info').innerText = people[id].info;
+  document.getElementById('modal').style.display = 'flex';
+}
+</script>
+</body>
+</html>
